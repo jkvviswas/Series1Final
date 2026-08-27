@@ -1,0 +1,198 @@
+import { useState, useEffect } from 'react';
+import './App.css';
+
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000';
+
+export default function App() {
+  const [backendStatus, setBackendStatus] = useState('Checking...');
+  const [isOnline, setIsOnline] = useState(false);
+
+  useEffect(() => {
+    const checkHealth = async () => {
+      try {
+        const res = await fetch(`${API_URL}/health`);
+        if (res.ok) {
+          setBackendStatus('Backend Connected');
+          setIsOnline(true);
+        } else {
+          setBackendStatus('Backend Offline');
+          setIsOnline(false);
+        }
+      } catch (error) {
+        setBackendStatus('Backend Offline');
+        setIsOnline(false);
+      }
+    };
+    
+    checkHealth();
+    const interval = setInterval(checkHealth, 5000);
+    return () => clearInterval(interval);
+  }, []);
+
+  return (
+    <div className="app-container">
+      <header className="header">
+        <h1>Personal AI Researcher</h1>
+        <div className="header-status-container">
+          <span className="header-subtitle">AI Research Workspace</span>
+          <span className={`header-status ${isOnline ? 'online' : 'offline'}`}>
+            ● {backendStatus}
+          </span>
+        </div>
+      </header>
+      <main className="workspace">
+        <KnowledgeSection />
+        <ResearchSection />
+      </main>
+    </div>
+  );
+}
+
+function KnowledgeSection() {
+  const [knowledgeText, setKnowledgeText] = useState('');
+  const [isUploading, setIsUploading] = useState(false);
+  const [uploadSuccess, setUploadSuccess] = useState(false);
+  const [uploadError, setUploadError] = useState('');
+
+  const handleUpload = async () => {
+    if (!knowledgeText.trim()) return;
+    setIsUploading(true);
+    setUploadSuccess(false);
+    setUploadError('');
+
+    try {
+      const res = await fetch(`${API_URL}/upload`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ text: knowledgeText })
+      });
+      const data = await res.json();
+      
+      if (!res.ok) throw new Error(data.detail || 'Upload failed');
+      
+      setUploadSuccess(true);
+      setKnowledgeText('');
+      setTimeout(() => setUploadSuccess(false), 5000);
+    } catch (err) {
+      setUploadError('Unable to reach the research engine.');
+    } finally {
+      setIsUploading(false);
+    }
+  };
+
+  return (
+    <section className="knowledge-section">
+      <div className="section-header">
+        <h2>Knowledge Base</h2>
+        <p>Add notes, context, or documents to your research base.</p>
+      </div>
+      <div className="input-group">
+        <textarea 
+          placeholder="Paste raw text here..." 
+          value={knowledgeText}
+          onChange={(e) => setKnowledgeText(e.target.value)}
+          disabled={isUploading}
+        />
+        <div className="action-row">
+          <button onClick={handleUpload} disabled={isUploading || !knowledgeText.trim()}>
+            {isUploading ? 'Processing...' : 'Add Knowledge'}
+          </button>
+          {uploadSuccess && <span className="status-msg success">Knowledge successfully added.</span>}
+        </div>
+        {uploadError && <div className="status-msg error">{uploadError}</div>}
+      </div>
+    </section>
+  );
+}
+
+function ResearchSection() {
+  const [questionText, setQuestionText] = useState('');
+  const [isAsking, setIsAsking] = useState(false);
+  const [answer, setAnswer] = useState('');
+  const [contextRetrieved, setContextRetrieved] = useState('');
+  const [askError, setAskError] = useState('');
+
+  const handleAsk = async () => {
+    if (!questionText.trim()) return;
+    setIsAsking(true);
+    setAnswer('');
+    setContextRetrieved('');
+    setAskError('');
+
+    try {
+      const res = await fetch(`${API_URL}/ask`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ question: questionText })
+      });
+      const data = await res.json();
+      
+      if (!res.ok) throw new Error(data.detail || 'Ask failed');
+      
+      setAnswer(data.answer);
+      setContextRetrieved(data.context_retrieved);
+    } catch (err) {
+      setAskError(err.message || 'Unable to reach the research engine.');
+    } finally {
+      setIsAsking(false);
+    }
+  };
+
+  return (
+    <section className="research-section">
+      <div className="section-header">
+        <h2>Research Hub</h2>
+        <p>Ask questions. Retrieve context. Get grounded answers.</p>
+      </div>
+      <div className="input-group">
+        <textarea 
+          className="research-input"
+          placeholder="Ask your research base anything..." 
+          value={questionText}
+          onChange={(e) => setQuestionText(e.target.value)}
+          disabled={isAsking}
+        />
+        <button onClick={handleAsk} disabled={isAsking || !questionText.trim()} className="primary-btn">
+          {isAsking ? 'Researching...' : 'Ask Question'}
+        </button>
+        {askError && <div className="status-msg error">{askError}</div>}
+      </div>
+
+      {isAsking && (
+        <div className="loading-state">
+          Researching relevant knowledge...
+        </div>
+      )}
+
+      {!isAsking && !answer && !askError && (
+        <div className="empty-state">
+          <h3>Your Research Space</h3>
+          <p>
+            Upload knowledge.<br/>
+            Ask questions.<br/>
+            Get researched answers.
+          </p>
+        </div>
+      )}
+
+      {answer && (
+        <div className="answer-card">
+          <div className="answer-header">
+            <h3>AI Answer</h3>
+          </div>
+          <div className="answer-body">
+            {answer}
+          </div>
+          {contextRetrieved && (
+            <div className="rag-transparency">
+              <details>
+                <summary>View Retrieved Context</summary>
+                <div className="context-content">{contextRetrieved}</div>
+              </details>
+            </div>
+          )}
+        </div>
+      )}
+    </section>
+  );
+}
