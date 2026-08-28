@@ -69,13 +69,13 @@ async def ask_question(payload: QueryPayload):
     global _api_configured, _gemini_model
     if not _api_configured:
         api_key = os.getenv("GEMINI_API_KEY")
-        if not api_key or api_key == "your_gemini_api_key_here":
+        if not api_key:
             raise HTTPException(status_code=500, detail="GEMINI_API_KEY is not configured on the server.")
         genai.configure(api_key=api_key)
         _api_configured = True
         
     if _gemini_model is None:
-        _gemini_model = genai.GenerativeModel("gemini-flash-latest")
+        _gemini_model = genai.GenerativeModel("gemini-2.5-flash")
 
     # 3. Retrieval
     t0 = time.time()
