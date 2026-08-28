@@ -136,22 +136,35 @@ function ResearchSection() {
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), 60000); // 60s timeout
 
+    const requestUrl = `${API_URL}/ask`;
+    console.log(`[DEBUG] Starting /ask request to: ${requestUrl}`);
+    console.log(`[DEBUG] Request time: ${new Date().toISOString()}`);
+
     try {
-      const res = await fetch(`${API_URL}/ask`, {
+      const res = await fetch(requestUrl, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ question: questionText }),
         signal: controller.signal
       });
       clearTimeout(timeoutId);
+      
+      console.log(`[DEBUG] Response received at: ${new Date().toISOString()}`);
+      console.log(`[DEBUG] HTTP Status: ${res.status} ${res.statusText}`);
+
       const data = await res.json();
       
-      if (!res.ok) throw new Error(data.detail || 'Ask failed');
+      if (!res.ok) {
+        console.error(`[DEBUG] Server returned error:`, data);
+        throw new Error(data.detail || 'Ask failed');
+      }
       
       setAnswer(data.answer);
       setContextRetrieved(data.context_retrieved);
     } catch (err) {
       clearTimeout(timeoutId);
+      console.error(`[DEBUG] Fetch/Network Error:`, err);
+      
       if (err.name === 'AbortError') {
         setAskError('Request timed out. The backend took too long to respond.');
       } else {
