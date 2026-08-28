@@ -75,7 +75,7 @@ async def ask_question(payload: QueryPayload):
         _api_configured = True
         
     if _gemini_model is None:
-        _gemini_model = genai.GenerativeModel("gemini-2.5-flash")
+        _gemini_model = genai.GenerativeModel("gemini-3.6-flash")
 
     # 3. Retrieval
     t0 = time.time()
