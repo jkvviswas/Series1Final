@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import './App.css';
 
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000';
+const API_URL = import.meta.env.VITE_API_URL || 'https://personal-ai-researcher-api.onrender.com';
 
 export default function App() {
   const [backendStatus, setBackendStatus] = useState('Checking...');
@@ -111,6 +111,20 @@ function ResearchSection() {
   const [answer, setAnswer] = useState('');
   const [contextRetrieved, setContextRetrieved] = useState('');
   const [askError, setAskError] = useState('');
+  const [loadingStage, setLoadingStage] = useState('');
+
+  useEffect(() => {
+    if (!isAsking) {
+      setLoadingStage('');
+      return;
+    }
+    setLoadingStage('Waking up research engine (may take a moment on cold start)...');
+    const t1 = setTimeout(() => setLoadingStage('Retrieving relevant knowledge...'), 2000);
+    const t2 = setTimeout(() => setLoadingStage('Analyzing context...'), 4000);
+    const t3 = setTimeout(() => setLoadingStage('Generating answer...'), 6000);
+
+    return () => { clearTimeout(t1); clearTimeout(t2); clearTimeout(t3); };
+  }, [isAsking]);
 
   const handleAsk = async () => {
     if (!questionText.trim()) return;
@@ -119,12 +133,17 @@ function ResearchSection() {
     setContextRetrieved('');
     setAskError('');
 
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 60000); // 60s timeout
+
     try {
       const res = await fetch(`${API_URL}/ask`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ question: questionText })
+        body: JSON.stringify({ question: questionText }),
+        signal: controller.signal
       });
+      clearTimeout(timeoutId);
       const data = await res.json();
       
       if (!res.ok) throw new Error(data.detail || 'Ask failed');
@@ -132,7 +151,12 @@ function ResearchSection() {
       setAnswer(data.answer);
       setContextRetrieved(data.context_retrieved);
     } catch (err) {
-      setAskError(err.message || 'Unable to reach the research engine.');
+      clearTimeout(timeoutId);
+      if (err.name === 'AbortError') {
+        setAskError('Request timed out. The backend took too long to respond.');
+      } else {
+        setAskError(err.message || 'Unable to reach the research engine.');
+      }
     } finally {
       setIsAsking(false);
     }
@@ -153,14 +177,14 @@ function ResearchSection() {
           disabled={isAsking}
         />
         <button onClick={handleAsk} disabled={isAsking || !questionText.trim()} className="primary-btn">
-          {isAsking ? 'Researching...' : 'Ask Question'}
+          {isAsking ? 'RESEARCHING...' : 'ASK QUESTION'}
         </button>
         {askError && <div className="status-msg error">{askError}</div>}
       </div>
 
       {isAsking && (
         <div className="loading-state">
-          Researching relevant knowledge...
+          {loadingStage}
         </div>
       )}
 

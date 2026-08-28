@@ -29,6 +29,13 @@ class DocumentPayload(BaseModel):
 class QueryPayload(BaseModel):
     question: str
 
+import time
+
+# Simple in-memory caches to speed up requests
+_qa_cache = {}
+_gemini_model = None
+_api_configured = False
+
 @app.get("/health")
 async def health_check():
     return {"status": "online"}
@@ -38,44 +45,69 @@ async def upload_document(payload: DocumentPayload):
     if not payload.text.strip():
         raise HTTPException(status_code=400, detail="Document text cannot be empty.")
     
-    doc_id = engine.add_document(text=payload.text)
+    # Invalidate cache when new knowledge is added
+    _qa_cache.clear()
     
-    return {
-        "status": "success", 
-        "doc_id": doc_id
-    }
+    doc_id = engine.add_document(text=payload.text)
+    return {"status": "success", "doc_id": doc_id}
 
 @app.post("/ask")
 async def ask_question(payload: QueryPayload):
-    if not payload.question.strip():
+    start_total = time.time()
+    question = payload.question.strip()
+    
+    if not question:
         raise HTTPException(status_code=400, detail="Question cannot be empty.")
         
-    # Verify API key is present
-    api_key = os.getenv("GEMINI_API_KEY")
-    if not api_key or api_key == "your_gemini_api_key_here":
-        raise HTTPException(status_code=500, detail="GEMINI_API_KEY is not configured on the server.")
-
-    genai.configure(api_key=api_key)
+    # 1. Cache Check
+    if question in _qa_cache:
+        elapsed = (time.time() - start_total) * 1000
+        print(f"[ASK] Cache Hit | Total: {elapsed:.2f} ms")
+        return _qa_cache[question]
         
-    # Step 1: Retrieve relevant context from ChromaDB
-    relevant_context = engine.query(user_question=payload.question)
-    
-    # Step 2: Construct the LLM prompt
-    if relevant_context:
-        prompt = f"Context information is below.\n---------------------\n{relevant_context}\n---------------------\nGiven the context information, answer the following question: {payload.question}"
-    else:
-        prompt = payload.question
+    # 2. Global Model Initialization (Only happens once)
+    global _api_configured, _gemini_model
+    if not _api_configured:
+        api_key = os.getenv("GEMINI_API_KEY")
+        if not api_key or api_key == "your_gemini_api_key_here":
+            raise HTTPException(status_code=500, detail="GEMINI_API_KEY is not configured on the server.")
+        genai.configure(api_key=api_key)
+        _api_configured = True
+        
+    if _gemini_model is None:
+        _gemini_model = genai.GenerativeModel("gemini-flash-latest")
 
-    # Step 3: Generate the answer using Gemini
+    # 3. Retrieval
+    t0 = time.time()
+    relevant_context = engine.query(user_question=question)
+    t1 = time.time()
+    retrieval_ms = (t1 - t0) * 1000
+    
+    if relevant_context:
+        prompt = f"Context information is below.\n---------------------\n{relevant_context}\n---------------------\nGiven the context information, answer the following question: {question}"
+    else:
+        prompt = question
+
+    # 4. Generation
+    t2 = time.time()
     try:
-        model = genai.GenerativeModel("gemini-flash-latest")
-        response = model.generate_content(prompt)
+        response = _gemini_model.generate_content(prompt)
         answer = response.text
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"LLM generation failed: {str(e)}")
+    t3 = time.time()
+    gemini_ms = (t3 - t2) * 1000
     
-    return {
-        "question": payload.question,
+    result = {
+        "question": question,
         "context_retrieved": relevant_context,
         "answer": answer
     }
+    
+    # Store in cache
+    _qa_cache[question] = result
+    
+    total_ms = (time.time() - start_total) * 1000
+    print(f"[ASK] Retrieval: {retrieval_ms:.2f} ms | Gemini: {gemini_ms:.2f} ms | Total: {total_ms:.2f} ms")
+    
+    return result

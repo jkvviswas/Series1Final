@@ -2,7 +2,7 @@ import requests
 import json
 import time
 
-API_URL = "http://localhost:8001"
+API_URL = "http://localhost:8000"
 
 print("--- AI RESEARCHER DEMO ---")
 print("1. Uploading document to Vector Database...")
