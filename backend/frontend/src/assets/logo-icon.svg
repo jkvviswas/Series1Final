@@ -1,67 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <defs>
-    <!-- Core Ambient Glow -->
-    <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#D4C5A0" stop-opacity="0.35"/>
-      <stop offset="100%" stop-color="#D4C5A0" stop-opacity="0"/>
-    </radialGradient>
-    
-    <!-- Gold Beam Gradient -->
-    <linearGradient id="goldBeam" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#F5F0E8"/>
-      <stop offset="50%" stop-color="#D4C5A0"/>
-      <stop offset="100%" stop-color="#9E8D68"/>
-    </linearGradient>
-
-    <!-- Node Gradient -->
-    <linearGradient id="nodeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#FFFFFF"/>
-      <stop offset="100%" stop-color="#D4C5A0"/>
-    </linearGradient>
-  </defs>
-
-  <!-- Ambient background glow behind AI Core -->
-  <circle cx="38" cy="26" r="22" fill="url(#coreGlow)"/>
-
-  <!-- Knowledge Base Document / Structure -->
-  <!-- Back / Folded Page Silhouette (Dark Navy Accent Fill with Clean Cream Border) -->
-  <path d="M14 16C14 12.6863 16.6863 10 20 10H38L48 20V48C48 51.3137 45.3137 54 42 54H20C16.6863 54 14 51.3137 14 48V16Z" 
-        fill="#111827" 
-        stroke="#F5F0E8" 
-        stroke-width="2.2" 
-        stroke-linecap="round" 
-        stroke-linejoin="round"
-        stroke-opacity="0.85"/>
-
-  <!-- Page Corner Fold -->
-  <path d="M38 10V18C38 19.1046 38.8954 20 40 20H48" 
-        stroke="#F5F0E8" 
-        stroke-width="2" 
-        stroke-linecap="round" 
-        stroke-linejoin="round"
-        stroke-opacity="0.85"/>
-
-  <!-- Knowledge Lines inside document (Abstract structured data/embeddings) -->
-  <line x1="21" y1="24" x2="31" y2="24" stroke="#F5F0E8" stroke-opacity="0.3" stroke-width="2" stroke-linecap="round"/>
-  <line x1="21" y1="32" x2="28" y2="32" stroke="#F5F0E8" stroke-opacity="0.3" stroke-width="2" stroke-linecap="round"/>
-  <line x1="21" y1="40" x2="33" y2="40" stroke="#F5F0E8" stroke-opacity="0.3" stroke-width="2" stroke-linecap="round"/>
-
-  <!-- Retrieval & Vector Connection Rays -->
-  <path d="M38 26L27 38" stroke="url(#goldBeam)" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="2 2" stroke-opacity="0.8"/>
-  <path d="M38 26L45 42" stroke="url(#goldBeam)" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="2 2" stroke-opacity="0.8"/>
-  <path d="M27 38L45 42" stroke="#D4C5A0" stroke-width="1.2" stroke-opacity="0.4"/>
-
-  <!-- Retrieval / Knowledge Nodes (Embeddings / Chunks) -->
-  <circle cx="27" cy="38" r="3" fill="#111827" stroke="#D4C5A0" stroke-width="2"/>
-  <circle cx="45" cy="42" r="3" fill="#111827" stroke="#D4C5A0" stroke-width="2"/>
-
-  <!-- Central AI Spark / Diamond Nexus (Intelligence Core / Orchestrator) -->
-  <path d="M38 16L41.5 22.5L48 26L41.5 29.5L38 36L34.5 29.5L28 26L34.5 22.5L38 16Z" 
-        fill="url(#nodeGrad)" 
-        stroke="#F5F0E8" 
-        stroke-width="1.2"
-        stroke-linejoin="round"/>
-
-  <!-- Core Spark Center Highlight -->
-  <circle cx="38" cy="26" r="1.5" fill="#0A0F1A"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <rect x="8" y="8" width="184" height="184" rx="42" fill="#1B2340" stroke="#6E5B34" stroke-width="3" />
+  <line x1="100" y1="54" x2="62" y2="142" stroke="#6E5B34" stroke-width="3"  />
+  <line x1="100" y1="54" x2="138" y2="142" stroke="#C6A15B" stroke-width="3"  />
+  <line x1="62" y1="142" x2="138" y2="142" stroke="#6E5B34" stroke-width="3"  />
+  <circle cx="100" cy="54" r="10" fill="#EDE6D6" stroke="none" stroke-width="0" />
+  <circle cx="62" cy="142" r="9" fill="#6E5B34" stroke="none" stroke-width="0" />
+  <circle cx="138" cy="142" r="13" fill="#C6A15B" stroke="none" stroke-width="0" />
 </svg>

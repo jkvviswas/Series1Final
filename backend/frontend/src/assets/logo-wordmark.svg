@@ -1,85 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 64" fill="none">
-  <defs>
-    <!-- Core Ambient Glow -->
-    <radialGradient id="wmCoreGlow" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#D4C5A0" stop-opacity="0.35"/>
-      <stop offset="100%" stop-color="#D4C5A0" stop-opacity="0"/>
-    </radialGradient>
-    
-    <!-- Gold Beam Gradient -->
-    <linearGradient id="wmGoldBeam" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#F5F0E8"/>
-      <stop offset="50%" stop-color="#D4C5A0"/>
-      <stop offset="100%" stop-color="#9E8D68"/>
-    </linearGradient>
-
-    <!-- Node Gradient -->
-    <linearGradient id="wmNodeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#FFFFFF"/>
-      <stop offset="100%" stop-color="#D4C5A0"/>
-    </linearGradient>
-  </defs>
-
-  <!-- LOGO ICON (x: 0..64, y: 0..64) -->
-  <g transform="translate(0, 0)">
-    <circle cx="38" cy="26" r="22" fill="url(#wmCoreGlow)"/>
-
-    <path d="M14 16C14 12.6863 16.6863 10 20 10H38L48 20V48C48 51.3137 45.3137 54 42 54H20C16.6863 54 14 51.3137 14 48V16Z" 
-          fill="#111827" 
-          stroke="#F5F0E8" 
-          stroke-width="2.2" 
-          stroke-linecap="round" 
-          stroke-linejoin="round"
-          stroke-opacity="0.85"/>
-
-    <path d="M38 10V18C38 19.1046 38.8954 20 40 20H48" 
-          stroke="#F5F0E8" 
-          stroke-width="2" 
-          stroke-linecap="round" 
-          stroke-linejoin="round"
-          stroke-opacity="0.85"/>
-
-    <line x1="21" y1="24" x2="31" y2="24" stroke="#F5F0E8" stroke-opacity="0.3" stroke-width="2" stroke-linecap="round"/>
-    <line x1="21" y1="32" x2="28" y2="32" stroke="#F5F0E8" stroke-opacity="0.3" stroke-width="2" stroke-linecap="round"/>
-    <line x1="21" y1="40" x2="33" y2="40" stroke="#F5F0E8" stroke-opacity="0.3" stroke-width="2" stroke-linecap="round"/>
-
-    <path d="M38 26L27 38" stroke="url(#wmGoldBeam)" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="2 2" stroke-opacity="0.8"/>
-    <path d="M38 26L45 42" stroke="url(#wmGoldBeam)" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="2 2" stroke-opacity="0.8"/>
-    <path d="M27 38L45 42" stroke="#D4C5A0" stroke-width="1.2" stroke-opacity="0.4"/>
-
-    <circle cx="27" cy="38" r="3" fill="#111827" stroke="#D4C5A0" stroke-width="2"/>
-    <circle cx="45" cy="42" r="3" fill="#111827" stroke="#D4C5A0" stroke-width="2"/>
-
-    <path d="M38 16L41.5 22.5L48 26L41.5 29.5L38 36L34.5 29.5L28 26L34.5 22.5L38 16Z" 
-          fill="url(#wmNodeGrad)" 
-          stroke="#F5F0E8" 
-          stroke-width="1.2"
-          stroke-linejoin="round"/>
-
-    <circle cx="38" cy="26" r="1.5" fill="#0A0F1A"/>
-  </g>
-
-  <!-- WORDMARK TYPOGRAPHY -->
-  <g transform="translate(68, 0)">
-    <!-- Primary Title -->
-    <text x="0" y="32" 
-          font-family="'Playfair Display', 'Cormorant Garamond', 'Georgia', serif" 
-          font-size="20" 
-          font-weight="600" 
-          letter-spacing="0.08em" 
-          fill="#F5F0E8">
-      PERSONAL <tspan fill="#D4C5A0">AI</tspan> RESEARCHER
-    </text>
-    
-    <!-- Editorial Subtitle Tagline -->
-    <text x="1" y="49" 
-          font-family="'Inter', -apple-system, sans-serif" 
-          font-size="9" 
-          font-weight="500" 
-          letter-spacing="0.22em" 
-          fill="rgba(245, 240, 232, 0.5)" 
-          text-transform="uppercase">
-      KNOWLEDGE RETRIEVAL ENGINE
-    </text>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 300" width="1400" height="300">
+  <rect x="20" y="45" width="210" height="210" rx="46" fill="#1B2340" stroke="#6E5B34" stroke-width="3.5" />
+  <line x1="125" y1="102" x2="85" y2="194" stroke="#6E5B34" stroke-width="3.5"  />
+  <line x1="125" y1="102" x2="165" y2="194" stroke="#C6A15B" stroke-width="3.5"  />
+  <line x1="85" y1="194" x2="165" y2="194" stroke="#6E5B34" stroke-width="3.5"  />
+  <circle cx="125" cy="102" r="10.5" fill="#EDE6D6" stroke="none" stroke-width="0" />
+  <circle cx="85" cy="194" r="9.5" fill="#6E5B34" stroke="none" stroke-width="0" />
+  <circle cx="165" cy="194" r="13.5" fill="#C6A15B" stroke="none" stroke-width="0" />
+  <text x="275" y="145" font-family="Cambria, Georgia, serif" font-size="62" font-weight="bold" font-style="normal" fill="#EDE6D6" text-anchor="start" letter-spacing="0">Personal AI Researcher</text>
+  <text x="275" y="195" font-family="Calibri, Arial, sans-serif" font-size="22" font-weight="bold" font-style="normal" fill="#C6A15B" text-anchor="start" letter-spacing="3">RAG RESEARCH ASSISTANT</text>
 </svg>
