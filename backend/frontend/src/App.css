@@ -5,18 +5,54 @@
 }
 
 .header {
-  padding: 2rem 4rem;
+  padding: 1.75rem 4rem;
   border-bottom: 1px solid var(--border);
   display: flex;
   justify-content: space-between;
   align-items: center;
 }
 
-.header h1 {
-  font-size: 1.5rem;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
+.header-brand {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.header-logo {
+  width: 44px;
+  height: 44px;
+  filter: drop-shadow(0 2px 8px rgba(212, 197, 160, 0.15));
+  transition: transform 0.2s ease;
+}
+
+.header-logo:hover {
+  transform: scale(1.05);
+}
+
+.header-title-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.header-title-group h1 {
+  font-size: 1.4rem;
+  letter-spacing: 0.06em;
   color: var(--cream);
+  line-height: 1.2;
+  margin: 0;
+}
+
+.header-title-accent {
+  color: var(--accent);
+}
+
+.header-tagline {
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  color: var(--cream-dim);
+  text-transform: uppercase;
+  font-weight: 500;
+  margin-top: 0.2rem;
 }
 
 .header-status-container {

@@ -1,6 +1,8 @@
 import { useState, useEffect } from 'react';
 import './App.css';
 
+import logoIcon from './assets/logo-icon.svg';
+
 const API_URL = import.meta.env.VITE_API_URL || 'https://personal-ai-researcher-api.onrender.com';
 
 export default function App() {
@@ -32,7 +34,13 @@ export default function App() {
   return (
     <div className="app-container">
       <header className="header">
-        <h1>Personal AI Researcher</h1>
+        <div className="header-brand">
+          <img src={logoIcon} alt="Personal AI Researcher Logo" className="header-logo" />
+          <div className="header-title-group">
+            <h1>Personal <span className="header-title-accent">AI</span> Researcher</h1>
+            <span className="header-tagline">Knowledge Retrieval Engine</span>
+          </div>
+        </div>
         <div className="header-status-container">
           <span className="header-subtitle">AI Research Workspace</span>
           <span className={`header-status ${isOnline ? 'online' : 'offline'}`}>
